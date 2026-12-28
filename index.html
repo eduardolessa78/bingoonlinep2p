@@ -429,6 +429,10 @@
         <div class="py-2 rounded-xl bg-emerald-600 shadow">O</div>
       </div>
 
+      <button id="btnChangeCard" class="w-full py-2.5 mb-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-bold transition">
+        🔄 Trocar cartela
+      </button>
+
       <!-- Grade 5x5 -->
       <div id="clientCardGrid" class="grid grid-cols-5 gap-1.5"></div>
     </div>
@@ -484,6 +488,7 @@
       let clientMarked = new Set(); // set de números marcados (inclui 'FREE')
       let clientDrawnSet = new Set();
       let clientHistoryList = [];
+      let clientGameStarted = false;
       let isCssFullscreen = false;
 
       // ==========================================================
@@ -1062,6 +1067,7 @@
         clientMarked = new Set(['FREE']);
         clientDrawnSet = new Set();
         clientHistoryList = [];
+        clientGameStarted = false;
 
         $('homeView').classList.add('hidden');
         $('clientView').classList.remove('hidden');
@@ -1069,6 +1075,7 @@
         $('clientRoomCode').textContent = roomCode;
         $('clientConnDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0';
 
+        updateClientCardControls();
         renderClientCard();
 
         peer = new Peer();
@@ -1109,6 +1116,14 @@
           showToast('🎉 Pedido de BINGO enviado para conferência!');
         };
 
+        $('btnChangeCard').onclick = () => {
+          if (clientGameStarted) return;
+          clientCard = generateBingoCard();
+          clientMarked = new Set(['FREE']);
+          renderClientCard();
+          showToast('Nova cartela gerada!');
+        };
+
         // Botão Tela Cheia (Fullscreen API + fallback CSS)
         $('btnFullscreen').onclick = toggleClientFullscreen;
       }
@@ -1120,6 +1135,8 @@
           const list = Array.isArray(data.drawnNumbers) ? data.drawnNumbers : [];
           clientHistoryList = list;
           clientDrawnSet = new Set(list.map((b) => b.number));
+          clientGameStarted = list.length > 0;
+          updateClientCardControls();
           highlightDrawnNumbers = typeof data.highlightDrawnNumbers === 'boolean'
             ? data.highlightDrawnNumbers
             : false;
@@ -1135,6 +1152,8 @@
           updateClientDrawHint();
           renderClientCard();
         } else if (data.type === 'START_DRAW') {
+          clientGameStarted = true;
+          updateClientCardControls();
           // A bola do cabeçalho anima sem cobrir a cartela nem sair da tela cheia.
           playDrawAnimation(data.ball, data.duration || DRAW_ANIM_MS, (finalBall) => {
             clientHistoryList.push(finalBall);
@@ -1146,8 +1165,10 @@
         } else if (data.type === 'RESET_GAME') {
           clientDrawnSet = new Set();
           clientHistoryList = [];
+          clientGameStarted = false;
           clientMarked = new Set(['FREE']);
           clientCard = generateBingoCard();
+          updateClientCardControls();
           $('clientLastBall').classList.add('opacity-40');
           $('clientLastLetter').textContent = '-';
           $('clientLastNumber').textContent = '--';
@@ -1173,6 +1194,16 @@
         $('clientDrawnHint').innerHTML = highlightDrawnNumbers
           ? 'Números sorteados <span class="text-amber-400 font-semibold">brilham em dourado</span> — toque para marcar!'
           : 'Toque nos números da sua cartela para marcar!';
+      }
+
+      function updateClientCardControls() {
+        const button = $('btnChangeCard');
+        button.disabled = clientGameStarted;
+        button.textContent = clientGameStarted
+          ? '🔒 Cartela bloqueada — partida iniciada'
+          : '🔄 Trocar cartela';
+        button.classList.toggle('opacity-50', clientGameStarted);
+        button.classList.toggle('cursor-not-allowed', clientGameStarted);
       }
 
       function renderClientCard() {
