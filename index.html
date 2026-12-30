@@ -143,28 +143,6 @@
   </div>
 
   <!-- =========================
-       OVERLAY DE ANIMAÇÃO DA BOLA (COMPARTILHADO)
-       ========================= -->
-  <div id="drawOverlay" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
-    <div class="flex flex-col items-center gap-5 max-w-sm w-full">
-      <p id="overlayStatus" class="text-sm sm:text-base uppercase tracking-widest font-extrabold text-amber-400 animate-pulse">
-        Sorteando bola...
-      </p>
-
-      <div id="overlayBall" class="bingo-ball col-B w-44 h-44 sm:w-52 sm:h-52 ball-shuffling">
-        <div class="ball-content">
-          <span id="overlayLetter" class="text-3xl sm:text-4xl font-black tracking-tight text-slate-700">B</span>
-          <span id="overlayNumber" class="text-5xl sm:text-6xl font-black -mt-1 text-slate-900">?</span>
-        </div>
-      </div>
-
-      <p id="overlaySub" class="text-xs sm:text-sm text-slate-300 text-center">
-        Aguarde a revelação...
-      </p>
-    </div>
-  </div>
-
-  <!-- =========================
        1. TELA INICIAL
        ========================= -->
   <main id="homeView" class="min-h-screen flex items-center justify-center p-4">
@@ -238,15 +216,15 @@
   <section id="hostView" class="hidden min-h-screen p-3 sm:p-5 max-w-7xl mx-auto space-y-4">
     <!-- Cabeçalho -->
     <header class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
-      <div class="flex items-center gap-3">
-        <div class="flex items-center gap-1">
+      <div class="flex min-w-0 flex-1 items-center gap-3">
+        <div class="flex shrink-0 items-center gap-1">
           <span class="w-7 h-7 rounded-full bg-blue-600 font-black text-xs text-white flex items-center justify-center">B</span>
           <span class="w-7 h-7 rounded-full bg-red-600 font-black text-xs text-white flex items-center justify-center">I</span>
           <span class="w-7 h-7 rounded-full bg-amber-500 font-black text-xs text-white flex items-center justify-center">N</span>
           <span class="w-7 h-7 rounded-full bg-violet-600 font-black text-xs text-white flex items-center justify-center">G</span>
           <span class="w-7 h-7 rounded-full bg-emerald-600 font-black text-xs text-white flex items-center justify-center">O</span>
         </div>
-        <div>
+        <div class="min-w-0">
           <h2 class="text-lg font-extrabold text-white leading-tight">Painel do Sorteador</h2>
           <p class="text-xs text-slate-400">
             Sala: <strong id="hostRoomCode" class="text-amber-400 tracking-widest">----</strong> •
@@ -255,14 +233,14 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnToggleSound" class="px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-xs font-bold transition">
+      <div class="w-full sm:w-auto flex flex-wrap items-center gap-2">
+        <button id="btnToggleSound" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-xs font-bold transition">
           🔊 Som: Ligado
         </button>
-        <button id="btnCopyLink" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold transition">
+        <button id="btnCopyLink" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold transition">
           📋 Copiar link
         </button>
-        <button id="btnResetGame" class="px-3 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 hover:bg-red-600/30 text-xs font-bold transition">
+        <button id="btnResetGame" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 hover:bg-red-600/30 text-xs font-bold transition">
           ↺ Reiniciar
         </button>
       </div>
@@ -271,7 +249,7 @@
     <!-- Link de convite -->
     <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
       <span class="text-xs font-semibold text-slate-400 shrink-0">Link para os amigos:</span>
-      <input id="inviteLinkInput" type="text" readonly class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-blue-300 font-mono focus:outline-none" />
+      <input id="inviteLinkInput" type="text" readonly class="w-full min-w-0 sm:flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-blue-300 font-mono focus:outline-none" />
       <span class="text-[11px] text-amber-300/90 shrink-0">Mantenha esta aba aberta</span>
     </div>
 
@@ -317,16 +295,6 @@
           </label>
         </div>
 
-        <!-- Lista de participantes -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-white">Participantes conectados</h3>
-            <span id="playersCountBadge" class="px-2 py-0.5 rounded-full bg-blue-600/20 text-blue-300 text-xs font-bold">0</span>
-          </div>
-          <ul id="playersList" class="space-y-1.5 max-h-56 overflow-y-auto pr-1">
-            <li class="text-xs text-slate-500 italic py-2">Aguardando amigos entrarem pelo link...</li>
-          </ul>
-        </div>
       </div>
 
       <!-- Coluna direita: Tabuleiro 1-75 -->
@@ -335,9 +303,34 @@
           <h3 class="text-sm sm:text-base font-bold text-white">Tabuleiro Geral (1 a 75)</h3>
           <div id="hostRecentHistory" class="flex items-center gap-1.5 overflow-x-auto max-w-[60%]"></div>
         </div>
-        <div id="hostBoard" class="space-y-2.5"></div>
+        <div class="overflow-x-auto overscroll-x-contain -mx-1 px-1 pb-1">
+          <div id="hostBoard" class="min-w-[680px] space-y-2.5"></div>
+        </div>
       </div>
     </div>
+
+    <!-- Participantes abaixo do tabuleiro -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl">
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Participantes conectados</h3>
+            <p class="mt-1 text-xs text-slate-400">Acompanhe quantos números faltam para cada cartela.</p>
+          </div>
+          <span id="playersCountBadge" class="shrink-0 rounded-full bg-blue-600/20 px-2.5 py-1 text-xs font-bold text-blue-300">0</span>
+        </div>
+        <label for="winConditionSelect" class="block w-full sm:max-w-xs">
+          <span class="mb-1.5 block text-xs font-semibold text-slate-400">Condição para vencer nesta rodada</span>
+          <select id="winConditionSelect" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="quina">Quina (linha, coluna ou diagonal)</option>
+            <option value="full">Cartela cheia</option>
+          </select>
+        </label>
+      </div>
+      <ul id="playersList" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <li class="col-span-full text-xs text-slate-500 italic py-2">Aguardando amigos entrarem pelo link...</li>
+      </ul>
+    </section>
   </section>
 
   <!-- =========================
@@ -346,8 +339,8 @@
   <div id="bingoClaimModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="w-full max-w-md bg-slate-900 border-2 border-amber-500 rounded-2xl p-5 shadow-2xl space-y-4">
       <div class="text-center">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black uppercase tracking-wider animate-pulse">
-          🎉 Alerta de BINGO!
+        <span id="claimStatusBadge" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black uppercase tracking-wider">
+          🎉 Pedido de BINGO
         </span>
         <h3 id="claimPlayerName" class="text-2xl font-black text-white mt-2">Jogador</h3>
         <p id="claimValidationSummary" class="text-sm font-bold mt-1"></p>
@@ -417,6 +410,7 @@
     <p id="clientDrawnHint" class="text-[11px] text-center text-slate-400">
       Números sorteados <span class="text-amber-400 font-semibold">brilham em dourado</span> — toque para marcar!
     </p>
+    <p id="clientWinCondition" class="text-[11px] text-center text-amber-300 font-semibold">Condição da rodada: Quina</p>
 
     <!-- Cartela B-I-N-G-O 5x5 -->
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-2xl flex-1 flex flex-col justify-center">
@@ -467,12 +461,14 @@
       let peer = null;
       let roomCode = '';
       let isAnimatingDraw = false;
+      let claimReviewOpen = false;
       let animIntervalId = null;
 
       // Estado do HOST
       const hostConns = new Map(); // playerId -> { conn, name }
       let drawnNumbers = [];       // array de { letter, number }
       let drawnSet = new Set();    // set de números inteiros
+      let winCondition = 'quina';
       let remainingPool = [];      // array de { letter, number }
       let highlightDrawnNumbers = false;
       let soundEnabled = true;
@@ -674,27 +670,15 @@
       // ==========================================================
       function playDrawAnimation(targetBall, durationMs = DRAW_ANIM_MS, onComplete = null) {
         const isClientAnimation = role === 'client';
-        const overlay = isClientAnimation ? null : $('drawOverlay');
-        const ballEl = $(isClientAnimation ? 'clientLastBall' : 'overlayBall');
-        const letterEl = $(isClientAnimation ? 'clientLastLetter' : 'overlayLetter');
-        const numEl = $(isClientAnimation ? 'clientLastNumber' : 'overlayNumber');
-        const statusEl = isClientAnimation ? null : $('overlayStatus');
-        const subEl = isClientAnimation ? null : $('overlaySub');
+        const ballEl = $(isClientAnimation ? 'clientLastBall' : 'hostLastBall');
+        const letterEl = $(isClientAnimation ? 'clientLastLetter' : 'hostLastLetter');
+        const numEl = $(isClientAnimation ? 'clientLastNumber' : 'hostLastNumber');
 
         isAnimatingDraw = true;
         clearInterval(animIntervalId);
 
-        if (overlay) {
-          overlay.classList.remove('hidden');
-          overlay.classList.add('flex');
-        }
         ballEl.classList.remove('ball-revealed');
         ballEl.classList.add('ball-shuffling');
-        if (statusEl && subEl) {
-          statusEl.textContent = 'Sorteando bola...';
-          statusEl.classList.add('animate-pulse');
-          subEl.textContent = 'Aguarde a revelação...';
-        }
 
         // Embaralhamento rápido
         animIntervalId = setInterval(() => {
@@ -712,12 +696,6 @@
           void ballEl.offsetWidth;
           ballEl.classList.add('ball-revealed');
 
-          if (statusEl && subEl) {
-            statusEl.textContent = 'BOLA SORTEADA!';
-            statusEl.classList.remove('animate-pulse');
-            subEl.textContent = `${targetBall.letter} - ${targetBall.number}`;
-          }
-
           // Apenas o servidor fala o número
           if (role === 'host') {
             speakBallHostOnly(targetBall);
@@ -727,13 +705,9 @@
             onComplete(targetBall);
           }
 
-          // Fecha o overlay após o destaque
           setTimeout(() => {
-            if (overlay) {
-              overlay.classList.add('hidden');
-              overlay.classList.remove('flex');
-            }
             isAnimatingDraw = false;
+            if (role === 'host') updateHostControlAvailability();
           }, REVEAL_HOLD_MS);
         }, durationMs);
       }
@@ -797,15 +771,28 @@
           highlightDrawnNumbers = e.target.checked;
           broadcast({ type: 'SET_DRAW_HIGHLIGHT', enabled: highlightDrawnNumbers });
         };
+        $('winConditionSelect').value = winCondition;
+        $('winConditionSelect').onchange = (e) => {
+          winCondition = e.target.value === 'full' ? 'full' : 'quina';
+          broadcast({ type: 'SET_WIN_CONDITION', condition: winCondition });
+          renderHostPlayers();
+        };
         $('btnDrawNow').onclick = () => hostTriggerDraw();
         $('btnResetGame').onclick = async () => {
           const ok = await showConfirm('Reiniciar jogo', 'Isso vai limpar todas as bolas sorteadas e resetar a partida para todos os jogadores. Deseja continuar?');
-          if (!ok) return;
+          if (!ok || claimReviewOpen) return;
           stopAutoDraw();
           drawnNumbers = [];
           drawnSet = new Set();
           remainingPool = buildFullPool();
+          for (const player of hostConns.values()) {
+            player.card = null;
+            player.marked = new Set();
+          }
+          $('winConditionSelect').disabled = false;
+          $('winConditionSelect').classList.remove('opacity-50', 'cursor-not-allowed');
           renderHostBoard();
+          renderHostPlayers();
           $('hostDrawnCount').textContent = '0 / 75 sorteadas';
           $('hostLastBall').classList.add('opacity-40');
           $('hostLastLetter').textContent = '-';
@@ -830,6 +817,8 @@
         $('btnCloseClaimModal').onclick = () => {
           $('bingoClaimModal').classList.add('hidden');
           $('bingoClaimModal').classList.remove('flex');
+          claimReviewOpen = false;
+          updateHostControlAvailability();
         };
       }
 
@@ -838,7 +827,12 @@
 
         if (data.type === 'JOIN') {
           const safeName = String(data.name || 'Jogador').trim().slice(0, 20) || 'Jogador';
-          hostConns.set(conn.peer, { conn, name: safeName });
+          hostConns.set(conn.peer, {
+            conn,
+            name: safeName,
+            card: isValidCard(data.card) ? data.card : null,
+            marked: new Set(Array.isArray(data.marked) ? data.marked.filter(Number.isInteger) : []),
+          });
           renderHostPlayers();
 
           // Envia estado atual para quem acabou de entrar
@@ -847,14 +841,34 @@
             roomCode,
             drawnNumbers,
             highlightDrawnNumbers,
+            winCondition,
           });
           showToast(`${safeName} entrou na sala!`);
+        } else if (data.type === 'MARK_STATE') {
+          const player = hostConns.get(conn.peer);
+          if (!player || !isValidCard(data.card) || !Array.isArray(data.marked)) return;
+          player.card = data.card;
+          player.marked = new Set(data.marked.filter(Number.isInteger));
+          renderHostPlayers();
         } else if (data.type === 'CLAIM_BINGO') {
           const player = hostConns.get(conn.peer);
           const name = player ? player.name : (data.name || 'Jogador');
           stopAutoDraw();
-          playAudioFile('audios/bingo.mp3', 'Bingo!');
-          openBingoClaimModal(name, data.card, data.marked || []);
+          claimReviewOpen = true;
+          updateHostControlAvailability();
+          const card = player && player.card;
+          const marked = player ? player.marked : new Set();
+          const valid = isValidCard(card) && hasWinningCondition(card, marked, drawnSet);
+          if (valid) {
+            playAudioFile('audios/bingo.mp3', 'Bingo!');
+          } else {
+            playAudioFile(
+              'audios/bingo_nao_foi_dessa_vez.mp3',
+              'Pediram Bingo, mas não foi dessa vez.'
+            );
+          }
+          if (conn.open) conn.send({ type: 'CLAIM_RESULT', valid });
+          openBingoClaimModal(name, card, marked);
         }
       }
 
@@ -867,7 +881,7 @@
       }
 
       function hostTriggerDraw() {
-        if (isAnimatingDraw) return;
+        if (isAnimatingDraw || claimReviewOpen) return;
         if (remainingPool.length === 0) {
           stopAutoDraw();
           showToast('Todas as 75 bolas já foram sorteadas!');
@@ -875,7 +889,6 @@
         }
 
         const ball = remainingPool.pop();
-        $('btnDrawNow').disabled = true;
 
         // Dispara animação sincronizada em todos os clientes
         broadcast({
@@ -889,14 +902,16 @@
           drawnNumbers.push(finalBall);
           drawnSet.add(finalBall.number);
           updateHostAfterDraw(finalBall);
-          $('btnDrawNow').disabled = false;
+          updateHostControlAvailability();
         });
+        updateHostControlAvailability();
       }
 
       function updateHostAfterDraw(ball) {
         $('hostDrawnCount').textContent = `${drawnNumbers.length} / 75 sorteadas`;
         setBallElement($('hostLastBall'), $('hostLastLetter'), $('hostLastNumber'), ball);
         renderHostBoard(ball.number);
+        renderHostPlayers();
 
         const recent = drawnNumbers.slice(-6).reverse();
         $('hostRecentHistory').innerHTML = recent.map((b) =>
@@ -905,6 +920,7 @@
       }
 
       function startAutoDraw() {
+        if (claimReviewOpen) return;
         if (remainingPool.length === 0) {
           showToast('Todas as bolas já foram sorteadas.');
           return;
@@ -937,19 +953,69 @@
         $('autoCountdown').classList.add('hidden');
       }
 
+      function updateHostControlAvailability() {
+        const drawDisabled = claimReviewOpen || isAnimatingDraw;
+        const conditionDisabled = claimReviewOpen || drawnNumbers.length > 0 || remainingPool.length < 75;
+        $('btnDrawNow').disabled = drawDisabled;
+        $('btnDrawNow').classList.toggle('opacity-50', drawDisabled);
+        $('btnDrawNow').classList.toggle('cursor-not-allowed', drawDisabled);
+        $('btnToggleAuto').disabled = claimReviewOpen;
+        $('btnToggleAuto').classList.toggle('opacity-50', claimReviewOpen);
+        $('btnToggleAuto').classList.toggle('cursor-not-allowed', claimReviewOpen);
+        $('autoIntervalRange').disabled = claimReviewOpen;
+        $('autoIntervalRange').classList.toggle('opacity-50', claimReviewOpen);
+        $('autoIntervalRange').classList.toggle('cursor-not-allowed', claimReviewOpen);
+        $('btnResetGame').disabled = claimReviewOpen;
+        $('btnResetGame').classList.toggle('opacity-50', claimReviewOpen);
+        $('btnResetGame').classList.toggle('cursor-not-allowed', claimReviewOpen);
+        $('winConditionSelect').disabled = conditionDisabled;
+        $('winConditionSelect').classList.toggle('opacity-50', conditionDisabled);
+        $('winConditionSelect').classList.toggle('cursor-not-allowed', conditionDisabled);
+      }
+
       function renderHostPlayers() {
         const list = $('playersList');
         $('playersCountBadge').textContent = String(hostConns.size);
         if (hostConns.size === 0) {
-          list.innerHTML = '<li class="text-xs text-slate-500 italic py-2">Aguardando amigos entrarem pelo link...</li>';
+          list.innerHTML = '<li class="col-span-full text-xs text-slate-500 italic py-2">Aguardando amigos entrarem pelo link...</li>';
           return;
         }
         const items = [];
         for (const [, p] of hostConns.entries()) {
+          const remaining = getNumbersRemaining(p.card, p.marked);
+          const progressBadge = remaining === null
+            ? 'bg-slate-800 border-slate-600 text-slate-400'
+            : remaining === 0
+              ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
+              : 'bg-amber-400/15 border-amber-400/50 text-amber-300';
+          const progressValue = remaining === null ? '—' : remaining === 0 ? '✓' : remaining;
+          const completionLabel = winCondition === 'full' ? 'Cartela cheia!' : 'Quina fechada!';
+          const progressTitle = remaining === null
+            ? 'Cartela pendente'
+            : remaining === 0
+              ? completionLabel
+              : `FALTAM ${remaining} ${remaining === 1 ? 'NÚMERO' : 'NÚMEROS'}`;
+          const progressDetail = remaining === null
+            ? 'Aguardando cartela'
+            : remaining === 0
+              ? 'Pode pedir BINGO!'
+              : `para ${winCondition === 'full' ? 'cartela cheia' : 'fazer quina'}`;
           items.push(`
-            <li class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-sm text-white font-medium">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="truncate">${escapeHtml(p.name)}</span>
+            <li class="rounded-xl border border-amber-500/30 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 p-3 shadow-lg shadow-black/20">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex min-w-0 items-center gap-2 text-sm font-bold text-white">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400 ring-4 ring-emerald-400/10"></span>
+                  <span class="truncate">${escapeHtml(p.name)}</span>
+                </div>
+                <span class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 text-[9px] font-black tracking-wider text-emerald-300">ONLINE</span>
+              </div>
+              <div class="mt-3 flex items-center gap-3 rounded-lg border border-white/5 bg-black/20 p-2.5">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border text-3xl font-black ${progressBadge}">${progressValue}</span>
+                <div class="min-w-0">
+                  <p class="text-[11px] font-black uppercase tracking-wide ${remaining === 0 ? 'text-emerald-300' : 'text-amber-300'}">${progressTitle}</p>
+                  <p class="mt-0.5 text-xs font-medium text-slate-300">${progressDetail}</p>
+                </div>
+              </div>
             </li>
           `);
         }
@@ -983,8 +1049,19 @@
       }
 
       function openBingoClaimModal(name, card, markedArr) {
-        const markedSet = new Set(markedArr);
+        const markedSet = markedArr instanceof Set ? markedArr : new Set(markedArr || []);
         $('claimPlayerName').textContent = name;
+
+        if (!isValidCard(card)) {
+          $('claimCardGrid').innerHTML = '';
+          $('claimValidationSummary').textContent = 'Não foi possível conferir a cartela recebida.';
+          $('claimValidationSummary').className = 'text-sm font-bold text-red-400 mt-1';
+          $('claimStatusBadge').textContent = '⚠ Cartela indisponível';
+          $('claimStatusBadge').className = 'inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-300 text-xs font-black uppercase tracking-wider';
+          $('bingoClaimModal').classList.remove('hidden');
+          $('bingoClaimModal').classList.add('flex');
+          return;
+        }
 
         let invalidCount = 0;
         const gridHtml = [];
@@ -1012,19 +1089,29 @@
         }
         $('claimCardGrid').innerHTML = gridHtml.join('');
 
-        // Checar linha / coluna / diagonal completa válida
-        const hasWinPattern = checkValidPattern(card, markedSet, drawnSet);
+        const hasWinPattern = hasWinningCondition(card, markedSet, drawnSet);
         const summaryEl = $('claimValidationSummary');
-        if (invalidCount > 0) {
-          summaryEl.textContent = `Atenção: ${invalidCount} número(s) marcado(s) ainda não foram sorteados.`;
-          summaryEl.className = 'text-sm font-bold text-red-400 mt-1';
-        } else if (hasWinPattern) {
-          summaryEl.textContent = '✅ Padrão válido confirmado (linha, coluna ou diagonal)!';
+        if (hasWinPattern) {
+          const confirmedMessage = winCondition === 'full'
+            ? '✅ Cartela cheia confirmada!'
+            : '✅ Quina confirmada (linha, coluna ou diagonal)!';
+          summaryEl.textContent = invalidCount > 0
+            ? `${confirmedMessage} Há ${invalidCount} marcação(ões) adicional(is) aguardando sorteio.`
+            : confirmedMessage;
           summaryEl.className = 'text-sm font-bold text-emerald-400 mt-1';
+        } else if (invalidCount > 0) {
+          summaryEl.textContent = `Não foi dessa vez: ${invalidCount} número(s) marcado(s) ainda não saíram.`;
+          summaryEl.className = 'text-sm font-bold text-red-400 mt-1';
         } else {
-          summaryEl.textContent = 'Todos os marcados já saíram, mas ainda não fechou linha/coluna/diagonal.';
+          summaryEl.textContent = winCondition === 'full'
+            ? 'Não foi dessa vez. Ainda falta completar a cartela.'
+            : 'Não foi dessa vez. Ainda falta fechar uma linha, coluna ou diagonal.';
           summaryEl.className = 'text-sm font-bold text-amber-300 mt-1';
         }
+        $('claimStatusBadge').textContent = hasWinPattern ? '🎉 BINGO confirmado!' : '🙂 Continue tentando';
+        $('claimStatusBadge').className = hasWinPattern
+          ? 'inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black uppercase tracking-wider'
+          : 'inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-black uppercase tracking-wider';
 
         $('bingoClaimModal').classList.remove('hidden');
         $('bingoClaimModal').classList.add('flex');
@@ -1056,6 +1143,49 @@
         return d1 || d2;
       }
 
+      function isValidCard(card) {
+        return Array.isArray(card) && card.length === 5 &&
+          card.every((row) => Array.isArray(row) && row.length === 5 &&
+            row.every((cell) => cell && (cell.free === true || Number.isInteger(cell.number))));
+      }
+
+      function isCellComplete(cell, markedSet, hostDrawnSet) {
+        return cell.free === true || (markedSet.has(cell.number) && hostDrawnSet.has(cell.number));
+      }
+
+      function hasWinningCondition(card, markedSet, hostDrawnSet) {
+        if (!isValidCard(card)) return false;
+        if (winCondition === 'full') {
+          return card.every((row) => row.every((cell) => isCellComplete(cell, markedSet, hostDrawnSet)));
+        }
+        return checkValidPattern(card, markedSet, hostDrawnSet);
+      }
+
+      function getNumbersRemaining(card, markedSet) {
+        if (!isValidCard(card)) return null;
+        if (winCondition === 'full') {
+          return card.flat().filter((cell) => !isCellComplete(cell, markedSet, drawnSet)).length;
+        }
+
+        let minimumMissing = 5;
+        for (let i = 0; i < 5; i++) {
+          let rowMissing = 0;
+          let columnMissing = 0;
+          for (let j = 0; j < 5; j++) {
+            if (!isCellComplete(card[i][j], markedSet, drawnSet)) rowMissing++;
+            if (!isCellComplete(card[j][i], markedSet, drawnSet)) columnMissing++;
+          }
+          minimumMissing = Math.min(minimumMissing, rowMissing, columnMissing);
+        }
+        let diagonalOneMissing = 0;
+        let diagonalTwoMissing = 0;
+        for (let i = 0; i < 5; i++) {
+          if (!isCellComplete(card[i][i], markedSet, drawnSet)) diagonalOneMissing++;
+          if (!isCellComplete(card[i][4 - i], markedSet, drawnSet)) diagonalTwoMissing++;
+        }
+        return Math.min(minimumMissing, diagonalOneMissing, diagonalTwoMissing);
+      }
+
       // ==========================================================
       // LÓGICA DO CLIENTE / PARTICIPANTE (CELULAR)
       // ==========================================================
@@ -1084,7 +1214,12 @@
 
           hostConn.on('open', () => {
             $('clientConnDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-            hostConn.send({ type: 'JOIN', name: playerName });
+            hostConn.send({
+              type: 'JOIN',
+              name: playerName,
+              card: clientCard,
+              marked: Array.from(clientMarked).filter((x) => x !== 'FREE'),
+            });
           });
 
           hostConn.on('data', (data) => handleClientMessage(data));
@@ -1107,12 +1242,7 @@
             showToast('Sem conexão com o sorteador.');
             return;
           }
-          hostConn.send({
-            type: 'CLAIM_BINGO',
-            name: playerName,
-            card: clientCard,
-            marked: Array.from(clientMarked).filter((x) => x !== 'FREE'),
-          });
+          hostConn.send({ type: 'CLAIM_BINGO' });
           showToast('🎉 Pedido de BINGO enviado para conferência!');
         };
 
@@ -1121,6 +1251,7 @@
           clientCard = generateBingoCard();
           clientMarked = new Set(['FREE']);
           renderClientCard();
+          sendClientMarkState();
           showToast('Nova cartela gerada!');
         };
 
@@ -1137,6 +1268,7 @@
           clientDrawnSet = new Set(list.map((b) => b.number));
           clientGameStarted = list.length > 0;
           updateClientCardControls();
+          updateClientWinCondition(data.winCondition);
           highlightDrawnNumbers = typeof data.highlightDrawnNumbers === 'boolean'
             ? data.highlightDrawnNumbers
             : false;
@@ -1151,6 +1283,8 @@
           highlightDrawnNumbers = data.enabled === true;
           updateClientDrawHint();
           renderClientCard();
+        } else if (data.type === 'SET_WIN_CONDITION') {
+          updateClientWinCondition(data.condition);
         } else if (data.type === 'START_DRAW') {
           clientGameStarted = true;
           updateClientCardControls();
@@ -1169,12 +1303,17 @@
           clientMarked = new Set(['FREE']);
           clientCard = generateBingoCard();
           updateClientCardControls();
+          sendClientMarkState();
           $('clientLastBall').classList.add('opacity-40');
           $('clientLastLetter').textContent = '-';
           $('clientLastNumber').textContent = '--';
           renderClientHistory();
           renderClientCard();
           showToast('Nova rodada iniciada! Nova cartela gerada.');
+        } else if (data.type === 'CLAIM_RESULT') {
+          showToast(data.valid
+            ? '🎉 BINGO confirmado! Parabéns!'
+            : '🙂 Não foi dessa vez. Continue marcando sua cartela!', 5000);
         }
       }
 
@@ -1194,6 +1333,19 @@
         $('clientDrawnHint').innerHTML = highlightDrawnNumbers
           ? 'Números sorteados <span class="text-amber-400 font-semibold">brilham em dourado</span> — toque para marcar!'
           : 'Toque nos números da sua cartela para marcar!';
+      }
+
+      function updateClientWinCondition(condition) {
+        $('clientWinCondition').textContent = `Condição da rodada: ${condition === 'full' ? 'Cartela cheia' : 'Quina'}`;
+      }
+
+      function sendClientMarkState() {
+        if (!hostConn || !hostConn.open) return;
+        hostConn.send({
+          type: 'MARK_STATE',
+          card: clientCard,
+          marked: Array.from(clientMarked).filter((x) => x !== 'FREE'),
+        });
       }
 
       function updateClientCardControls() {
@@ -1239,6 +1391,7 @@
                 if (clientMarked.has(num)) clientMarked.delete(num);
                 else clientMarked.add(num);
                 renderClientCard();
+                sendClientMarkState();
               };
             }
             grid.appendChild(btn);
